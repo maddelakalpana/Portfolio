@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Me | Maddela Kalpana</title>
+    <meta name="description" content="Contact Maddela Kalpana, a B.Tech CSE student and aspiring Web Developer, via an accessible contact form, email, or LinkedIn.">
+    <meta name="author" content="Maddela Kalpana">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#1e40af">
+
+    <!-- Open Graph Metadata -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Maddela Kalpana Portfolio">
+    <meta property="og:locale" content="en_IN">
+    <meta property="og:title" content="Contact Me | Maddela Kalpana">
+    <meta property="og:description" content="Reach out to Maddela Kalpana via email, LinkedIn, or the accessible contact form.">
+
+    <!-- Twitter Card Metadata -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Contact Me | Maddela Kalpana">
+    <meta name="twitter:description" content="Contact Maddela Kalpana via an accessible, tab-navigable form, email, or LinkedIn.">
+
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/contact.js" defer></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="index.html">
+                <span class="brand-mark" aria-hidden="true">MK</span>
+                <span class="brand-text">
+                    <span class="brand-name">Maddela Kalpana</span>
+                    <span class="brand-role">B.Tech CSE Student</span>
+                </span>
+            </a>
+
+            <nav class="site-nav" aria-label="Primary">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="skills.html">Skills</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="contact.html" aria-current="page">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+        <section class="page-hero" aria-labelledby="page-heading">
+            <div class="container">
+                <nav class="breadcrumb breadcrumb-inline" aria-label="Breadcrumb">
+                    <ol>
+                        <li><a href="index.html">Home</a></li>
+                        <li><span aria-current="page">Contact</span></li>
+                    </ol>
+                </nav>
+                <h1 id="page-heading">Contact Me</h1>
+                <p class="lead">
+                    Feel free to get in touch using the accessible contact form below,
+                    or reach me directly via email or LinkedIn.
+                </p>
+            </div>
+        </section>
+
+        <div class="container content-section with-sidebar">
+            <section aria-labelledby="form-heading">
+                <div class="section-header">
+                    <h2 id="form-heading">Send Me a Message</h2>
+                    <p>Every field in this form is keyboard-accessible and navigable with the <kbd>Tab</kbd> key.</p>
+                </div>
+
+                <form id="contact-form" action="#" method="post" aria-describedby="form-instructions">
+                    <fieldset>
+                        <legend>Contact Form</legend>
+                        <p id="form-instructions" class="form-note">
+                            Fields marked with <span class="required-mark" aria-hidden="true">*</span><span class="sr-only">an asterisk</span> are required.
+                        </p>
+
+                        <div class="form-field">
+                            <label for="name">
+                                Your Name <span class="required-mark" aria-hidden="true">*</span>
+                            </label>
+                            <input
+                                type="text"
+                                id="name"
+                                name="name"
+                                autocomplete="name"
+                                required
+                                aria-describedby="name-error"
+                            >
+                            <span id="name-error" class="field-error" role="alert"></span>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="email">
+                                Your Email <span class="required-mark" aria-hidden="true">*</span>
+                            </label>
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                autocomplete="email"
+                                required
+                                aria-describedby="email-hint email-error"
+                            >
+                            <span id="email-hint" class="field-hint">Example: name@example.com</span>
+                            <span id="email-error" class="field-error" role="alert"></span>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="topic">Inquiry Type</label>
+                            <select id="topic" name="topic" aria-describedby="topic-hint">
+                                <option value="general">General Message</option>
+                                <option value="collaboration">Project Collaboration</option>
+                                <option value="opportunity">Opportunity</option>
+                                <option value="feedback">Portfolio Feedback</option>
+                            </select>
+                            <span id="topic-hint" class="field-hint">Optional &mdash; helps organize your message.</span>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="subject">
+                                Subject <span class="required-mark" aria-hidden="true">*</span>
+                            </label>
+                            <input
+                                type="text"
+                                id="subject"
+                                name="subject"
+                                required
+                                aria-describedby="subject-error"
+                            >
+                            <span id="subject-error" class="field-error" role="alert"></span>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="message">
+                                Your Message <span class="required-mark" aria-hidden="true">*</span>
+                            </label>
+                            <textarea
+                                id="message"
+                                name="message"
+                                rows="6"
+                                minlength="10"
+                                required
+                                aria-describedby="message-hint message-error"
+                            ></textarea>
+                            <span id="message-hint" class="field-hint">Please include at least 10 characters so I can respond meaningfully.</span>
+                            <span id="message-error" class="field-error" role="alert"></span>
+                        </div>
+
+                        <div class="actions">
+                            <button type="submit" class="btn btn-primary">Send Message</button>
+                            <button type="reset" class="btn btn-secondary">Clear Form</button>
+                        </div>
+
+                        <div id="form-status" class="form-status" role="status" aria-live="polite" aria-atomic="true"></div>
+                    </fieldset>
+                </form>
+            </section>
+
+            <aside class="card" aria-labelledby="contact-info-heading">
+                <h2 id="contact-info-heading">Direct Contact Details</h2>
+                <address>
+                    <ul class="contact-list">
+                        <li>
+                            <strong>Full Name</strong>
+                            Maddela Kalpana
+                        </li>
+                        <li>
+                            <strong>Email</strong>
+                            <a href="mailto:maddelakalpana1@gmail.com">maddelakalpana1@gmail.com</a>
+                        </li>
+                        <li>
+                            <strong>Location</strong>
+                            Puttaparthi, Andhra Pradesh, India
+                        </li>
+                        <li>
+                            <strong>Languages</strong>
+                            English, Telugu
+                        </li>
+                        <li>
+                            <strong>LinkedIn</strong>
+                            <a href="https://www.linkedin.com/in/kalpana-maddela-5b6601385">Maddela Kalpana on LinkedIn</a>
+                        </li>
+                    </ul>
+                </address>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h2>Maddela Kalpana</h2>
+                    <p>
+                        B.Tech Computer Science and Engineering student and aspiring
+                        Web Developer from Puttaparthi, Andhra Pradesh.
+                    </p>
+                </div>
+
+                <nav aria-label="Footer">
+                    <h2>Quick Links</h2>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Me</a></li>
+                        <li><a href="skills.html">Skills</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <div>
+                    <h2>Contact</h2>
+                    <address>
+                        <p>
+                            Email:
+                            <a href="mailto:maddelakalpana1@gmail.com">maddelakalpana1@gmail.com</a>
+                        </p>
+                        <p>Location: Puttaparthi, Andhra Pradesh, India</p>
+                        <p>
+                            <a href="https://www.linkedin.com/in/kalpana-maddela-5b6601385">Maddela Kalpana on LinkedIn</a>
+                        </p>
+                    </address>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; <time datetime="2026">2026</time> Maddela Kalpana. All rights reserved.</p>
+                <p>Built with semantic HTML5 and WCAG accessibility standards.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
