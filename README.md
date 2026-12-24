@@ -14,6 +14,7 @@ Personal multi-page portfolio website of **Maddela Kalpana**, built with modern 
 
 - `css/style.css` — Responsive, accessible stylesheet with high-contrast colors, keyboard focus styles, and skip-link support
 - `js/contact.js` — Progressive-enhancement client-side validation with ARIA live status updates and inline error alerts
+- `js/theme.js` — Light/dark theme toggle with saved user preference
 - `favicon.svg` — Lightweight monogram favicon
 
 ## Accessibility & SEO Highlights
@@ -23,15 +24,36 @@ Personal multi-page portfolio website of **Maddela Kalpana**, built with modern 
 - ARIA attributes (`aria-label`, `aria-labelledby`, `aria-describedby`, `aria-current="page"`, `aria-invalid`, `role="alert"`, `role="status"`, `aria-live="polite"`)
 - Unique page titles and meta descriptions, Open Graph / Twitter Card metadata, and Schema.org `Person` JSON-LD structured data
 
-## Local Preview
+## Run Locally
 
-Open `index.html` directly in a browser, or run a local server from the project folder:
+No build tools or dependencies are required. Clone the repository and start a local server from its folder:
 
-```bash
+```sh
+git clone https://github.com/maddelakalpana/Portfolio.git
+cd Portfolio
+```
+
+On Windows, run:
+
+```powershell
+py -m http.server 8000
+```
+
+On macOS or Linux, run:
+
+```sh
 python -m http.server 8000
 ```
 
-Then visit `http://127.0.0.1:8000/index.html`.
+Then open http://127.0.0.1:8000 in a browser. Alternatively, open `index.html` directly.
+
+## Publish on GitHub Pages
+
+To make the website available to everyone, open the repository's **Settings → Pages**, select **Deploy from a branch**, choose the `main` branch and `/ (root)` folder, then save. GitHub Pages will publish the site at:
+
+https://maddelakalpana.github.io/Portfolio/
+
+Once published, visitors can open that link directly; they do not need to run any commands.
 
 ## Contact
 
