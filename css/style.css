@@ -1,13 +1,28 @@
 /* ==========================================================================
    Maddela Kalpana — Personal Portfolio
-   Semantic, Accessible, Responsive Stylesheet (WCAG 2.1 AA/AAA Contrast)
+   Task 2: Advanced CSS3 & Responsive Architecture
+   - Custom CSS variables with dynamic Light / Dark theme
+   - CSS Grid for two-dimensional page & section layouts
+   - Flexbox for localized component alignment
+   - Strictly mobile-first responsive media queries
+   - WCAG 2.1 AA/AAA accessible contrast in both themes
    ========================================================================== */
 
+/* --------------------------------------------------------------------------
+   1. Design Tokens & Dynamic Theme Variables (Light Default)
+   -------------------------------------------------------------------------- */
 :root {
+  color-scheme: light;
+
+  /* Light Palette */
   --bg: #f8fafc;
+  --bg-accent-glow-1: rgba(30, 64, 175, 0.08);
+  --bg-accent-glow-2: rgba(59, 130, 246, 0.07);
   --surface: #ffffff;
   --surface-alt: #f1f5f9;
+  --header-bg: rgba(255, 255, 255, 0.88);
   --border: #cbd5e1;
+  --border-subtle: #e2e8f0;
   --border-input: #64748b;
 
   --text: #0f172a;
@@ -15,10 +30,13 @@
 
   --accent: #1e40af;
   --accent-hover: #1e3a8a;
+  --on-accent: #ffffff;
   --accent-soft: #eff6ff;
   --accent-border: #bfdbfe;
 
   --focus: #1d4ed8;
+  --selection-bg: #dbeafe;
+  --selection-text: #0f172a;
 
   --success: #166534;
   --success-bg: #f0fdf4;
@@ -33,17 +51,142 @@
   --footer-muted: #cbd5e1;
   --footer-link: #93c5fd;
   --footer-border: #334155;
+  --footer-focus: #fde047;
 
-  --radius: 0.75rem;
-  --radius-sm: 0.5rem;
+  /* Elevation */
   --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
-  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
-  --container: 68rem;
+  --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.12);
 
+  /* Typography */
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Spacing Scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-7: 2rem;
+  --space-8: 2.5rem;
+  --space-9: 3.5rem;
+  --space-10: 4.5rem;
+
+  /* Radii & Layout */
+  --radius-sm: 0.5rem;
+  --radius: 0.875rem;
+  --radius-lg: 1.125rem;
+  --radius-pill: 999px;
+  --container: 72rem;
+  --header-offset: 5.5rem;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 150ms var(--ease);
+  --t-base: 240ms var(--ease);
 }
 
-/* Reset & Base */
+/* Automatic OS Dark Theme (unless user explicitly chose Light) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --bg: #0b1120;
+    --bg-accent-glow-1: rgba(96, 165, 250, 0.12);
+    --bg-accent-glow-2: rgba(37, 99, 235, 0.14);
+    --surface: #111827;
+    --surface-alt: #1e293b;
+    --header-bg: rgba(11, 17, 32, 0.86);
+    --border: #334155;
+    --border-subtle: #1e293b;
+    --border-input: #94a3b8;
+
+    --text: #f1f5f9;
+    --text-muted: #cbd5e1;
+
+    --accent: #93c5fd;
+    --accent-hover: #bfdbfe;
+    --on-accent: #0b1120;
+    --accent-soft: #172554;
+    --accent-border: #1d4ed8;
+
+    --focus: #fde047;
+    --selection-bg: #1e3a8a;
+    --selection-text: #f8fafc;
+
+    --success: #86efac;
+    --success-bg: #052e16;
+    --success-border: #15803d;
+
+    --error: #fca5a5;
+    --error-bg: #450a0a;
+    --error-border: #b91c1c;
+
+    --footer-bg: #020617;
+    --footer-text: #f1f5f9;
+    --footer-muted: #cbd5e1;
+    --footer-link: #93c5fd;
+    --footer-border: #1e293b;
+    --footer-focus: #fde047;
+
+    --shadow-sm: 0 1px 2px rgba(2, 6, 23, 0.4);
+    --shadow-md: 0 12px 30px rgba(2, 6, 23, 0.45);
+    --shadow-lg: 0 20px 44px rgba(2, 6, 23, 0.55);
+  }
+}
+
+/* Explicit User-Selected Dark Theme */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #0b1120;
+  --bg-accent-glow-1: rgba(96, 165, 250, 0.12);
+  --bg-accent-glow-2: rgba(37, 99, 235, 0.14);
+  --surface: #111827;
+  --surface-alt: #1e293b;
+  --header-bg: rgba(11, 17, 32, 0.86);
+  --border: #334155;
+  --border-subtle: #1e293b;
+  --border-input: #94a3b8;
+
+  --text: #f1f5f9;
+  --text-muted: #cbd5e1;
+
+  --accent: #93c5fd;
+  --accent-hover: #bfdbfe;
+  --on-accent: #0b1120;
+  --accent-soft: #172554;
+  --accent-border: #1d4ed8;
+
+  --focus: #fde047;
+  --selection-bg: #1e3a8a;
+  --selection-text: #f8fafc;
+
+  --success: #86efac;
+  --success-bg: #052e16;
+  --success-border: #15803d;
+
+  --error: #fca5a5;
+  --error-bg: #450a0a;
+  --error-border: #b91c1c;
+
+  --footer-bg: #020617;
+  --footer-text: #f1f5f9;
+  --footer-muted: #cbd5e1;
+  --footer-link: #93c5fd;
+  --footer-border: #1e293b;
+  --footer-focus: #fde047;
+
+  --shadow-sm: 0 1px 2px rgba(2, 6, 23, 0.4);
+  --shadow-md: 0 12px 30px rgba(2, 6, 23, 0.45);
+  --shadow-lg: 0 20px 44px rgba(2, 6, 23, 0.55);
+}
+
+/* --------------------------------------------------------------------------
+   2. Base Reset & Accessibility Foundations
+   -------------------------------------------------------------------------- */
 *,
 *::before,
 *::after {
@@ -53,43 +196,40 @@
 html {
   font-size: 100%;
   scroll-behavior: smooth;
+  scroll-padding-top: var(--header-offset);
   -webkit-text-size-adjust: 100%;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
+/* Two-dimensional page shell with CSS Grid */
 body {
   margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  grid-template-columns: minmax(0, 1fr);
   font-family: var(--font-sans);
   font-size: 1rem;
   line-height: 1.65;
   color: var(--text);
   background-color: var(--bg);
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
+  transition: background-color var(--t-base), color var(--t-base);
+}
+
+::selection {
+  background-color: var(--selection-bg);
+  color: var(--selection-text);
 }
 
 img,
 svg {
   max-width: 100%;
   height: auto;
+  display: block;
 }
 
 p {
-  margin: 0 0 1rem;
+  margin: 0 0 var(--space-4);
   max-width: 68ch;
 }
 
@@ -101,32 +241,33 @@ h1,
 h2,
 h3,
 h4 {
-  margin: 0 0 0.75rem;
-  line-height: 1.25;
+  margin: 0 0 var(--space-3);
+  line-height: 1.22;
   color: var(--text);
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
 }
 
 h1 {
-  font-size: clamp(1.875rem, 3.5vw, 2.75rem);
+  font-size: clamp(1.85rem, 4vw + 0.5rem, 3.1rem);
   font-weight: 800;
 }
 
 h2 {
-  font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+  font-size: clamp(1.35rem, 2vw + 0.5rem, 1.8rem);
   font-weight: 700;
 }
 
 h3 {
-  font-size: 1.15rem;
+  font-size: clamp(1.08rem, 0.8vw + 0.85rem, 1.2rem);
   font-weight: 700;
 }
 
 a {
   color: var(--accent);
   text-decoration: underline;
-  text-underline-offset: 0.18em;
+  text-underline-offset: 0.2em;
   text-decoration-thickness: 1.5px;
+  transition: color var(--t-fast);
 }
 
 a:hover {
@@ -136,21 +277,21 @@ a:hover {
 kbd {
   display: inline-block;
   padding: 0.1rem 0.45rem;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 0.85em;
   line-height: 1.4;
   color: var(--text);
   background-color: var(--surface-alt);
   border: 1px solid var(--border-input);
   border-bottom-width: 2px;
-  border-radius: 4px;
+  border-radius: 0.3rem;
 }
 
-/* Clear, high-contrast keyboard focus indicator */
+/* Clear, high-contrast keyboard focus ring */
 :focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 3px;
-  border-radius: 3px;
+  border-radius: 0.25rem;
 }
 
 /* Screen-reader-only utility */
@@ -166,56 +307,71 @@ kbd {
   border: 0;
 }
 
-/* Skip navigation link — hidden until focused by keyboard */
+/* Skip Navigation Link — visible only on keyboard focus */
 .skip-link {
-  position: absolute;
-  top: -100%;
-  left: 1rem;
+  position: fixed;
+  top: 0;
+  left: var(--space-4);
   z-index: 1000;
-  padding: 0.75rem 1.25rem;
+  transform: translateY(-120%);
+  padding: var(--space-3) var(--space-5);
   background-color: var(--accent);
-  color: #ffffff;
+  color: var(--on-accent);
   font-weight: 700;
   text-decoration: none;
   border-radius: 0 0 var(--radius-sm) var(--radius-sm);
   box-shadow: var(--shadow-md);
+  transition: transform var(--t-fast);
 }
 
 .skip-link:focus {
-  top: 0;
-  color: #ffffff;
+  transform: translateY(0);
+  color: var(--on-accent);
 }
 
-/* Layout Container */
+/* Container (mobile-first) */
 .container {
   width: 100%;
   max-width: var(--container);
   margin-inline: auto;
-  padding-inline: 1.25rem;
+  padding-inline: var(--space-4);
 }
 
-/* Header & Navigation */
+/* --------------------------------------------------------------------------
+   3. Sticky Header, Flexbox Navigation & Theme Toggle
+   -------------------------------------------------------------------------- */
 .site-header {
-  background-color: var(--surface);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--header-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
   box-shadow: var(--shadow-sm);
+  transition: background-color var(--t-base), border-color var(--t-base);
 }
 
+/* Mobile-first: 2D CSS Grid header ("brand toggle" / "nav nav") */
 .header-inner {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "brand toggle"
+    "nav nav";
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem 1.5rem;
-  padding-block: 1rem;
+  gap: var(--space-3) var(--space-4);
+  padding-block: var(--space-3);
 }
 
 .brand {
-  display: flex;
+  grid-area: brand;
+  display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: var(--space-3);
   text-decoration: none;
   color: var(--text);
+  min-width: 0;
 }
 
 .brand:hover {
@@ -229,36 +385,46 @@ kbd {
   width: 2.5rem;
   height: 2.5rem;
   border-radius: var(--radius-sm);
-  background-color: var(--accent);
-  color: #ffffff;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+  color: var(--on-accent);
   font-weight: 800;
   font-size: 0.95rem;
   letter-spacing: -0.02em;
   flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
 }
 
 .brand-text {
   display: flex;
   flex-direction: column;
   line-height: 1.2;
+  min-width: 0;
 }
 
 .brand-name {
   font-weight: 800;
-  font-size: 1.05rem;
+  font-size: 1.02rem;
   color: var(--text);
+  white-space: nowrap;
 }
 
 .brand-role {
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.site-nav {
+  grid-area: nav;
+  width: 100%;
 }
 
 .site-nav ul {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.35rem;
+  justify-content: flex-start;
+  gap: var(--space-1);
   list-style: none;
   margin: 0;
   padding: 0;
@@ -267,14 +433,15 @@ kbd {
 .site-nav a {
   display: inline-flex;
   align-items: center;
-  min-height: 2.75rem;
-  padding: 0.45rem 0.9rem;
+  justify-content: center;
+  min-height: 2.65rem;
+  padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-sm);
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   font-weight: 600;
   color: var(--text);
   text-decoration: none;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition: background-color var(--t-fast), color var(--t-fast), box-shadow var(--t-fast);
 }
 
 .site-nav a:hover {
@@ -288,32 +455,105 @@ kbd {
   box-shadow: inset 0 0 0 1px var(--accent-border);
 }
 
-/* Breadcrumb navigation (inner pages) */
+/* Accessible Dynamic Light / Dark Mode Toggle */
+.theme-toggle {
+  grid-area: toggle;
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 2.65rem;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-input);
+  background-color: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color var(--t-fast), border-color var(--t-fast), color var(--t-fast), transform var(--t-fast);
+}
+
+.theme-toggle:hover {
+  background-color: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.theme-toggle:active {
+  transform: scale(0.97);
+}
+
+.theme-icon {
+  width: 1.05rem;
+  height: 1.05rem;
+  flex-shrink: 0;
+}
+
+/* Show moon in light mode (click to switch to dark), sun in dark mode */
+.theme-icon-sun {
+  display: none;
+}
+
+.theme-icon-moon {
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-icon-sun {
+    display: block;
+  }
+
+  :root:not([data-theme="light"]) .theme-icon-moon {
+    display: none;
+  }
+}
+
+:root[data-theme="dark"] .theme-icon-sun {
+  display: block;
+}
+
+:root[data-theme="dark"] .theme-icon-moon {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   4. Breadcrumb (Flexbox)
+   -------------------------------------------------------------------------- */
 .breadcrumb {
-  padding-top: 1.25rem;
+  padding-top: var(--space-5);
   font-size: 0.875rem;
   color: var(--text-muted);
 }
 
 .breadcrumb-inline {
   padding-top: 0;
-  margin-bottom: 1rem;
+  margin-bottom: var(--space-4);
 }
 
 .breadcrumb ol {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--space-2);
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
+.breadcrumb li {
+  display: inline-flex;
+  align-items: center;
+}
+
 .breadcrumb li + li::before {
   content: "/";
   content: "/" / "";
-  margin-right: 0.5rem;
+  margin-right: var(--space-2);
   color: var(--text-muted);
 }
 
@@ -326,68 +566,83 @@ kbd {
   text-decoration: underline;
 }
 
-/* Main Content */
+/* --------------------------------------------------------------------------
+   5. Main & Hero Sections
+   -------------------------------------------------------------------------- */
 main {
-  flex: 1 0 auto;
-  padding-bottom: 4rem;
+  min-width: 0;
+  padding-bottom: var(--space-9);
 }
 
-/* Hero Banner */
 .hero {
-  background: linear-gradient(180deg, var(--surface) 0%, var(--bg) 100%);
+  position: relative;
+  overflow: hidden;
+  padding-block: var(--space-8) var(--space-7);
   border-bottom: 1px solid var(--border);
-  padding-block: 3.5rem 3rem;
+  background:
+    radial-gradient(ellipse 60% 70% at 85% 15%, var(--bg-accent-glow-1), transparent 70%),
+    radial-gradient(ellipse 50% 60% at 15% 90%, var(--bg-accent-glow-2), transparent 70%),
+    linear-gradient(180deg, var(--surface) 0%, var(--bg) 100%);
+  transition: background-color var(--t-base), border-color var(--t-base);
 }
 
 .page-hero {
-  padding-block: 2rem 2.25rem;
+  padding-block: var(--space-6) var(--space-7);
   border-bottom: 1px solid var(--border);
-  background-color: var(--surface);
+  background:
+    radial-gradient(ellipse 55% 80% at 90% 10%, var(--bg-accent-glow-1), transparent 70%),
+    var(--surface);
+  transition: background-color var(--t-base), border-color var(--t-base);
 }
 
 .eyebrow {
-  display: inline-block;
-  margin-bottom: 0.75rem;
-  padding: 0.25rem 0.75rem;
-  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: var(--space-3);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
   background-color: var(--accent-soft);
   border: 1px solid var(--accent-border);
   color: var(--accent);
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   font-weight: 700;
   letter-spacing: 0.01em;
 }
 
 .lead {
-  font-size: 1.125rem;
-  line-height: 1.6;
+  font-size: clamp(1rem, 0.8vw + 0.82rem, 1.15rem);
+  line-height: 1.65;
   color: var(--text-muted);
-  max-width: 62ch;
+  max-width: 60ch;
 }
 
-/* Buttons & Actions */
+/* --------------------------------------------------------------------------
+   6. Buttons & Actions (Flexbox)
+   -------------------------------------------------------------------------- */
 .actions {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 1.5rem;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
 }
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 2.75rem;
-  padding: 0.65rem 1.35rem;
+  gap: var(--space-2);
+  min-height: 2.85rem;
+  padding: 0.7rem var(--space-6);
   border-radius: var(--radius-sm);
   border: 1.5px solid transparent;
   font-family: inherit;
-  font-size: 0.975rem;
+  font-size: 0.96rem;
   font-weight: 700;
   line-height: 1.2;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+  transition: background-color var(--t-fast), border-color var(--t-fast), color var(--t-fast), transform var(--t-fast), box-shadow var(--t-fast);
 }
 
 .btn:active {
@@ -396,12 +651,14 @@ main {
 
 .btn-primary {
   background-color: var(--accent);
-  color: #ffffff;
+  color: var(--on-accent);
+  box-shadow: var(--shadow-sm);
 }
 
 .btn-primary:hover {
   background-color: var(--accent-hover);
-  color: #ffffff;
+  color: var(--on-accent);
+  box-shadow: var(--shadow-md);
 }
 
 .btn-secondary {
@@ -416,64 +673,80 @@ main {
   color: var(--accent-hover);
 }
 
-/* Sections & Spacing */
+/* --------------------------------------------------------------------------
+   7. CSS Grid Page Sections & Two-Dimensional Layouts
+   -------------------------------------------------------------------------- */
 .content-section {
-  padding-top: 2.75rem;
+  padding-top: var(--space-7);
 }
 
 .section-header {
-  margin-bottom: 1.5rem;
+  margin-bottom: var(--space-5);
 }
 
 .section-header p {
   color: var(--text-muted);
 }
 
-/* Two-column layout with semantic <aside> */
+/* Named-area 2D Grid: mobile stacked -> tablet/desktop sidebar */
 .with-sidebar {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 2rem;
+  grid-template-areas:
+    "content"
+    "sidebar";
+  gap: var(--space-7);
   align-items: start;
 }
 
-@media (min-width: 52rem) {
-  .with-sidebar {
-    grid-template-columns: minmax(0, 1fr) 19rem;
-    gap: 2.5rem;
-  }
+.with-sidebar > :first-child {
+  grid-area: content;
+  min-width: 0;
 }
 
-.stack > * + * {
-  margin-top: 1.75rem;
+.with-sidebar > aside {
+  grid-area: sidebar;
+  min-width: 0;
 }
 
-/* Cards & Grids */
+.stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+}
+
+/* Cards */
+.card,
+.card-muted {
+  border-radius: var(--radius);
+  padding: var(--space-5);
+  border: 1px solid var(--border);
+  transition: background-color var(--t-base), border-color var(--t-fast), box-shadow var(--t-base), transform var(--t-base);
+}
+
 .card {
   background-color: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1.5rem;
   box-shadow: var(--shadow-sm);
 }
 
 .card-muted {
   background-color: var(--surface-alt);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1.5rem;
 }
 
-.grid-2 {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16.5rem, 1fr));
-  gap: 1.25rem;
+@media (hover: hover) {
+  .card:hover {
+    border-color: var(--accent-border);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
 }
 
+/* Mobile-first responsive CSS Grids */
+.grid-2,
 .grid-3 {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(14.5rem, 1fr));
-  gap: 1.25rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
 }
 
 .plain-list {
@@ -484,74 +757,85 @@ main {
 
 .link-stack {
   display: grid;
-  gap: 0.5rem;
+  gap: var(--space-2);
 }
 
 .mt-sm {
-  margin-top: 1rem;
+  margin-top: var(--space-4);
 }
 
 .mt-md {
-  margin-top: 1.25rem;
+  margin-top: var(--space-5);
 }
 
 .check-list {
   margin: 0;
   padding-left: 1.25rem;
+  display: grid;
+  gap: var(--space-2);
 }
 
-.check-list li {
-  margin-bottom: 0.5rem;
-}
-
-.check-list li:last-child {
-  margin-bottom: 0;
-}
-
-/* Tags / Badges */
+/* Tags & Status Badges (Flexbox) */
 .tag-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  align-items: center;
+  gap: var(--space-2);
   list-style: none;
-  margin: 0.75rem 0 0;
+  margin: var(--space-3) 0 0;
   padding: 0;
 }
 
 .tag {
-  display: inline-block;
-  padding: 0.25rem 0.7rem;
-  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.78rem;
+  border-radius: var(--radius-pill);
   background-color: var(--surface-alt);
   border: 1px solid var(--border);
   color: var(--text);
   font-size: 0.85rem;
   font-weight: 600;
+  transition: border-color var(--t-fast), background-color var(--t-fast), color var(--t-fast);
+}
+
+@media (hover: hover) {
+  .tag:hover {
+    border-color: var(--accent-border);
+    background-color: var(--accent-soft);
+    color: var(--accent);
+  }
 }
 
 .status-badge {
-  display: inline-block;
-  padding: 0.2rem 0.65rem;
-  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.7rem;
+  border-radius: var(--radius-pill);
   background-color: var(--accent-soft);
   border: 1px solid var(--accent-border);
   color: var(--accent);
   font-size: 0.8rem;
   font-weight: 700;
-  margin-bottom: 0.75rem;
+  margin-bottom: var(--space-3);
 }
 
-/* Definition Lists */
+/* Definition Lists (2D Grid) */
 .meta-list {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 0.5rem 1rem;
-  margin: 1rem 0 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-1) var(--space-4);
+  margin: var(--space-4) 0 0;
 }
 
 .meta-list dt {
   font-weight: 700;
   color: var(--text);
+  margin-top: var(--space-2);
+}
+
+.meta-list dt:first-child {
+  margin-top: 0;
 }
 
 .meta-list dd {
@@ -559,22 +843,23 @@ main {
   color: var(--text-muted);
 }
 
-/* Projects */
+/* Project Cards (Flexbox column for aligned bottom metadata) */
 .project-card {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: var(--space-3);
+  height: 100%;
 }
 
 .project-meta {
   margin-top: auto;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--border);
-  font-size: 0.925rem;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.92rem;
   color: var(--text-muted);
 }
 
-/* Contact Address & Info */
+/* Contact Info */
 address {
   font-style: normal;
 }
@@ -584,48 +869,63 @@ address {
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 0.9rem;
+  gap: var(--space-4);
 }
 
 .contact-list strong {
   display: block;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   color: var(--text-muted);
-  margin-bottom: 0.15rem;
+  margin-bottom: var(--space-1);
 }
 
-/* Accessible Form Styles */
+/* --------------------------------------------------------------------------
+   8. Accessible Contact Form (Grid + Flexbox)
+   -------------------------------------------------------------------------- */
 fieldset {
   margin: 0;
-  padding: 1.5rem;
+  padding: var(--space-5);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background-color: var(--surface);
   box-shadow: var(--shadow-sm);
+  transition: background-color var(--t-base), border-color var(--t-base);
 }
 
 legend {
-  padding-inline: 0.5rem;
+  padding-inline: var(--space-2);
   font-weight: 700;
   font-size: 1.15rem;
   color: var(--text);
 }
 
 .form-note {
-  font-size: 0.925rem;
+  font-size: 0.92rem;
   color: var(--text-muted);
-  margin-bottom: 1.25rem;
+  margin-bottom: var(--space-5);
+}
+
+/* 2-column responsive row for Name + Email */
+.form-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  margin-bottom: var(--space-5);
+}
+
+.form-row .form-field {
+  margin-bottom: 0;
 }
 
 .form-field {
-  margin-bottom: 1.25rem;
+  margin-bottom: var(--space-5);
 }
 
 .form-field label {
   display: block;
-  margin-bottom: 0.35rem;
+  margin-bottom: var(--space-2);
   font-weight: 700;
   color: var(--text);
 }
@@ -637,15 +937,15 @@ legend {
 
 .field-hint {
   display: block;
-  margin-top: 0.3rem;
-  font-size: 0.875rem;
+  margin-top: var(--space-1);
+  font-size: 0.86rem;
   color: var(--text-muted);
 }
 
 .field-error {
   display: block;
-  margin-top: 0.35rem;
-  font-size: 0.875rem;
+  margin-top: var(--space-1);
+  font-size: 0.86rem;
   font-weight: 600;
   color: var(--error);
 }
@@ -659,8 +959,8 @@ input[type="email"],
 select,
 textarea {
   width: 100%;
-  min-height: 2.75rem;
-  padding: 0.65rem 0.85rem;
+  min-height: 2.85rem;
+  padding: 0.65rem 0.9rem;
   border: 1.5px solid var(--border-input);
   border-radius: var(--radius-sm);
   background-color: var(--surface);
@@ -668,7 +968,7 @@ textarea {
   font-family: inherit;
   font-size: 1rem;
   line-height: 1.5;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: border-color var(--t-fast), background-color var(--t-base), box-shadow var(--t-fast);
 }
 
 input[type="text"]:hover,
@@ -690,10 +990,9 @@ textarea {
   resize: vertical;
 }
 
-/* Status Banner */
 .form-status {
-  margin-top: 1.25rem;
-  padding: 1rem 1.15rem;
+  margin-top: var(--space-5);
+  padding: var(--space-4) var(--space-5);
   border-radius: var(--radius-sm);
   border: 1px solid transparent;
   font-weight: 600;
@@ -715,17 +1014,20 @@ textarea {
   color: var(--error);
 }
 
-/* Figure */
+/* --------------------------------------------------------------------------
+   9. Highlight Figure & Call-to-Action Panel
+   -------------------------------------------------------------------------- */
 .highlight-figure {
   margin: 0;
-  padding: 1.25rem 1.5rem;
+  padding: var(--space-5) var(--space-6);
   background-color: var(--accent-soft);
   border-left: 4px solid var(--accent);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  transition: background-color var(--t-base), border-color var(--t-base);
 }
 
 .highlight-figure blockquote {
-  margin: 0 0 0.5rem;
+  margin: 0 0 var(--space-2);
   font-size: 1.05rem;
   font-weight: 600;
   color: var(--text);
@@ -736,30 +1038,33 @@ textarea {
   color: var(--text-muted);
 }
 
-/* Call to Action Band */
 .cta-panel {
-  background-color: var(--accent-soft);
-  border: 1px solid var(--accent-border);
-  border-radius: var(--radius);
-  padding: 2rem;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.25rem 2rem;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-5);
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--accent-border);
+  background:
+    radial-gradient(ellipse 65% 90% at 100% 0%, var(--bg-accent-glow-1), transparent 70%),
+    var(--accent-soft);
+  transition: background-color var(--t-base), border-color var(--t-base);
 }
 
 .cta-panel .actions {
   margin-top: 0;
 }
 
-/* Footer */
+/* --------------------------------------------------------------------------
+   10. Footer (Named 2D CSS Grid + Flexbox Bottom Bar)
+   -------------------------------------------------------------------------- */
 .site-footer {
   background-color: var(--footer-bg);
   color: var(--footer-text);
-  margin-top: auto;
-  padding-block: 2.5rem 2rem;
+  padding-block: var(--space-8) var(--space-6);
   border-top: 1px solid var(--footer-border);
+  transition: background-color var(--t-base), border-color var(--t-base);
 }
 
 .site-footer a {
@@ -771,23 +1076,39 @@ textarea {
 }
 
 .site-footer :focus-visible {
-  outline-color: #fde047;
+  outline-color: var(--footer-focus);
 }
 
 .footer-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-  gap: 2rem;
-  padding-bottom: 1.75rem;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "brand"
+    "links"
+    "contact";
+  gap: var(--space-6);
+  padding-bottom: var(--space-6);
   border-bottom: 1px solid var(--footer-border);
 }
 
+.footer-brand {
+  grid-area: brand;
+}
+
+.footer-nav {
+  grid-area: links;
+}
+
+.footer-contact {
+  grid-area: contact;
+}
+
 .site-footer h2 {
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
   color: var(--footer-text);
-  margin-bottom: 0.75rem;
+  margin-bottom: var(--space-3);
 }
 
 .footer-links {
@@ -795,13 +1116,13 @@ textarea {
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 0.45rem;
+  gap: var(--space-2);
 }
 
 .footer-links a {
-  text-decoration: none;
   display: inline-block;
   padding-block: 0.15rem;
+  text-decoration: none;
 }
 
 .footer-links a:hover {
@@ -816,26 +1137,205 @@ textarea {
 
 .footer-bottom {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.75rem 1.5rem;
-  padding-top: 1.25rem;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-top: var(--space-5);
   font-size: 0.875rem;
   color: var(--footer-muted);
 }
 
-/* Print styles */
+/* --------------------------------------------------------------------------
+   11. Mobile-First Responsive Media Queries
+   -------------------------------------------------------------------------- */
+
+/* Small Tablet / Large Phone (>= 640px) */
+@media (min-width: 40rem) {
+  .container {
+    padding-inline: var(--space-6);
+  }
+
+  .actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .grid-2,
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+
+  .form-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .meta-list {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--space-2) var(--space-4);
+  }
+
+  .meta-list dt {
+    margin-top: 0;
+  }
+
+  .card,
+  .card-muted,
+  fieldset {
+    padding: var(--space-6);
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "brand brand"
+      "links contact";
+    gap: var(--space-7);
+  }
+
+  .footer-bottom {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+/* Tablet Landscape / Small Desktop (>= 832px) */
+@media (min-width: 52rem) {
+  .header-inner {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "brand nav toggle";
+    gap: var(--space-4);
+    padding-block: var(--space-4);
+  }
+
+  .site-nav {
+    justify-self: end;
+    width: auto;
+  }
+
+  .site-nav ul {
+    justify-content: flex-end;
+    gap: var(--space-1);
+  }
+
+  .site-nav a {
+    padding: var(--space-2) 0.9rem;
+    font-size: 0.95rem;
+  }
+
+  .hero {
+    padding-block: var(--space-10) var(--space-9);
+  }
+
+  .page-hero {
+    padding-block: var(--space-8);
+  }
+
+  .content-section {
+    padding-top: var(--space-8);
+  }
+
+  /* 2D Grid with sticky sidebar */
+  .with-sidebar {
+    grid-template-columns: minmax(0, 1fr) 19.5rem;
+    grid-template-areas: "content sidebar";
+    gap: var(--space-8);
+  }
+
+  .with-sidebar > aside {
+    position: sticky;
+    top: var(--header-offset);
+  }
+
+  .cta-panel {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-7);
+  }
+
+  .footer-grid {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr) minmax(0, 1.1fr);
+    grid-template-areas: "brand links contact";
+  }
+}
+
+/* Desktop (>= 1088px) */
+@media (min-width: 68rem) {
+  .container {
+    padding-inline: var(--space-7);
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .with-sidebar {
+    grid-template-columns: minmax(0, 1fr) 21rem;
+    gap: 3rem;
+  }
+
+  .hero {
+    padding-block: 5.5rem 4.75rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   12. Reduced Motion & Print Styles
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 @media print {
+  :root,
+  :root[data-theme="dark"] {
+    color-scheme: light;
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-alt: #f8fafc;
+    --text: #000000;
+    --text-muted: #334155;
+    --border: #94a3b8;
+    --accent: #000000;
+  }
+
+  .site-header {
+    position: static;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+
   .skip-link,
   .site-nav,
+  .theme-toggle,
   .actions {
     display: none !important;
   }
 
-  body {
-    background: #ffffff;
-    color: #000000;
+  .with-sidebar {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "content"
+      "sidebar";
+  }
+
+  .card,
+  .card-muted {
+    box-shadow: none;
+    break-inside: avoid;
   }
 
   .site-footer {

@@ -9,6 +9,7 @@
     <meta name="author" content="Maddela Kalpana">
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#1e40af">
+    <meta name="color-scheme" content="light dark">
 
     <!-- Open Graph Metadata -->
     <meta property="og:type" content="website">
@@ -24,6 +25,7 @@
 
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/theme.js"></script>
 </head>
 
 <body>
@@ -48,6 +50,17 @@
                     <li><a href="contact.html">Contact</a></li>
                 </ul>
             </nav>
+
+            <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false" aria-label="Switch to dark mode">
+                <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+                <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"/>
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                </svg>
+                <span class="theme-label">Dark</span>
+            </button>
         </div>
     </header>
 
@@ -180,7 +193,7 @@
     <footer class="site-footer">
         <div class="container">
             <div class="footer-grid">
-                <div>
+                <div class="footer-brand">
                     <h2>Maddela Kalpana</h2>
                     <p>
                         B.Tech Computer Science and Engineering student and aspiring
@@ -188,7 +201,7 @@
                     </p>
                 </div>
 
-                <nav aria-label="Footer">
+                <nav class="footer-nav" aria-label="Footer">
                     <h2>Quick Links</h2>
                     <ul class="footer-links">
                         <li><a href="index.html">Home</a></li>
@@ -199,7 +212,7 @@
                     </ul>
                 </nav>
 
-                <div>
+                <div class="footer-contact">
                     <h2>Contact</h2>
                     <address>
                         <p>
